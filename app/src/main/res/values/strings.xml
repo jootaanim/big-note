@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default) -->
+<resources>
+    <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/big-note/privacy-policy.html</string>
+    <string name="contact_page_url" translatable="false">https://jootaanim.github.io/big-note/contact.html</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/4529747140</string>
+    <string name="app_version_label" translatable="false">v1.0.0</string>
+    <string name="operator_name" translatable="false">psdus</string>
+    <string name="contact_email" translatable="false">psdus0331@gmail.com</string>
+    <string name="app_package" translatable="false">com.jootaanim.bignote</string>
+    <string name="app_name">Simple Big Note</string>
+    <string name="tab_notes">Notes</string>
+    <string name="tab_new">New Note</string>
+    <string name="tab_settings">Settings</string>
+    <string name="search_hint">Search notes</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pinned">Pinned</string>
+    <string name="color_0">Blue</string>
+    <string name="color_1">Yellow</string>
+    <string name="color_2">Green</string>
+    <string name="color_3">Red</string>
+    <string name="color_4">Purple</string>
+    <string name="empty_title">No notes yet</string>
+    <string name="empty_body">Write comfortably in big letters on the New Note tab.</string>
+    <string name="btn_write_new">Write a new note</string>
+    <string name="search_empty">No notes match your search</string>
+    <string name="card_copy">Copy</string>
+    <string name="card_share">Share</string>
+    <string name="card_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="toast_copied">Copied</string>
+    <string name="toast_deleted">Note deleted</string>
+    <string name="delete_confirm_title">Delete this note?</string>
+    <string name="delete_confirm_msg">This can’t be undone.</string>
+    <string name="editor_new_title">New note</string>
+    <string name="editor_edit_title">Edit note</string>
+    <string name="title_hint">Title (optional)</string>
+    <string name="content_hint">Write your note here</string>
+    <string name="btn_font_minus">A-</string>
+    <string name="btn_font_plus">A+</string>
+    <string name="font_size_value">%1$dsp</string>
+    <string name="btn_dictate">Dictate</string>
+    <string name="btn_read">Read aloud</string>
+    <string name="btn_checklist">Checklist</string>
+    <string name="btn_pin">Pin</string>
+    <string name="saved_status">Saved automatically</string>
+    <string name="dictation_prompt">Speak now</string>
+    <string name="dictation_unavailable">Voice dictation isn’t available on this device</string>
+    <string name="tts_unavailable">Read aloud isn’t available on this device</string>
+    <string name="checklist_add_hint">Add a to-do</string>
+    <string name="btn_add">Add</string>
+    <string name="checklist_empty">Add your to-dos below</string>
+    <string name="empty_memo_toast">There’s nothing to read yet</string>
+    <string name="settings_subtitle">Big note settings</string>
+    <string name="font_size_title">Default text size</string>
+    <string name="font_preview">This is how your notes will look.</string>
+    <string name="theme_section">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_high_contrast">High-contrast yellow</string>
+    <string name="line_spacing_title">Line spacing</string>
+    <string name="line_spacing_narrow">Narrow</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Wide</string>
+    <string name="section_language">Language</string>
+    <string name="language_label">App language</string>
+    <string name="language_system">System default</string>
+    <string name="btn_change">Change</string>
+    <string name="dialog_language_title">Choose language</string>
+    <string name="section_info">Info</string>
+    <string name="contact_info_title">Contact &amp; App info</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="app_version">App version</string>
+    <string name="local_only_notice">Notes and settings are stored only on this device. No sign-up, no login.</string>
+    <string name="admob_notice">A Google AdMob banner ad appears at the bottom of the screen.</string>
+    <string name="contact_intro">Tell us about any question or inconvenience. You can reach us directly below.</string>
+    <string name="contact_operator_label">Operator</string>
+    <string name="contact_email_label">Email</string>
+    <string name="contact_open_email">Send email</string>
+    <string name="contact_copy_email">Copy email</string>
+    <string name="contact_copy_done">Email address copied</string>
+    <string name="contact_copy_failed">Couldn’t copy</string>
+    <string name="contact_page">Open contact page</string>
+    <string name="btn_close">Close</string>
+    <string name="toast_cant_open_browser">Couldn’t open the browser</string>
+    <string name="share_chooser_title">Share note</string>
+</resources>
