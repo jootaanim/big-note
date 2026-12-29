@@ -513,7 +513,7 @@ class MainActivityTest {
         clickTag(decor(act), "tab_settings")
         assertEquals(MainActivity.TAB_SETTINGS, act.tab)
         assertNotNull(findTag(decor(act), "settings_screen"))
-        assertEquals("v1.0.0", text(act, "app_version").text.toString())
+        assertEquals("v1.0.1", text(act, "app_version").text.toString())
 
         clickTag(decor(act), "tab_notes")
         assertEquals(MainActivity.TAB_NOTES, act.tab)
@@ -753,6 +753,7 @@ class MainActivityTest {
             listOf(
                 "font_size_minus", "font_size_plus", "theme_light", "theme_dark", "theme_high_contrast",
                 "line_0", "line_1", "line_2", "btn_language", "btn_contact_info", "btn_privacy_policy",
+                "remove_ads_price_btn", "remove_ads_restore_btn",
             )
         )
     }

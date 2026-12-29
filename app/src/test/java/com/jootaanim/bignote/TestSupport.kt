@@ -44,6 +44,8 @@ fun clearPrefs() {
         .edit().clear().commit()
     appContext().getSharedPreferences(MemoStore.PREFS_NAME, Context.MODE_PRIVATE)
         .edit().clear().commit()
+    appContext().getSharedPreferences("billing_prefs", Context.MODE_PRIVATE)
+        .edit().clear().commit()
 }
 
 fun idle(rounds: Int = 3) {

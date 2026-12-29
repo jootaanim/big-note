@@ -144,10 +144,19 @@ class BrandingAndLocaleTest {
                 R.string.contact_intro, R.string.contact_operator_label, R.string.contact_email_label,
                 R.string.contact_open_email, R.string.contact_copy_email, R.string.contact_page,
                 R.string.btn_close, R.string.share_chooser_title,
+                R.string.remove_ads_title, R.string.remove_ads_sub, R.string.remove_ads_button,
+                R.string.remove_ads_done_badge, R.string.remove_ads_done_sub, R.string.remove_ads_restore,
+                R.string.remove_ads_play_note, R.string.remove_ads_status_connecting,
+                R.string.remove_ads_status_connected, R.string.remove_ads_status_unavailable,
+                R.string.remove_ads_status_product_unavailable, R.string.remove_ads_status_purchasing,
+                R.string.remove_ads_status_pending, R.string.remove_ads_status_purchased,
+                R.string.remove_ads_status_restored, R.string.remove_ads_status_restore_empty,
+                R.string.remove_ads_status_canceled, R.string.remove_ads_status_failed,
+                R.string.remove_ads_status_already_owned,
             )) {
                 assertTrue("non-blank $tag ${c.getString(id)}", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.0", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
             assertEquals("psdus", c.getString(R.string.operator_name))
             assertEquals("psdus0331@gmail.com", c.getString(R.string.contact_email))
             assertEquals("com.jootaanim.bignote", c.getString(R.string.app_package))
@@ -178,7 +187,7 @@ class BrandingAndLocaleTest {
             "operator_name", "contact_email", "app_package",
         )
         val rawDefault = stringKeys(File(res, "values/strings.xml"))
-        assertTrue("default keys >= 80 (${rawDefault.size})", rawDefault.size >= 80)
+        assertTrue("default keys >= 99 (${rawDefault.size})", rawDefault.size >= 99)
         val defaultStrings = rawDefault - untranslated
         assertTrue("untranslated keys present", rawDefault.containsAll(untranslated))
         assertEquals(defaultStrings, stringKeys(File(res, "values-ko/strings.xml")))
