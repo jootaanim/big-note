@@ -2,19 +2,19 @@
 """초간단 큰글씨메모장 Play Store 등록 문구 10개 언어 생성기.
 
 출력:
-  /workspace/downloads/big-note-store-v1.0.0/playstore_listings_10lang.json
-  /workspace/downloads/big-note-store-v1.0.0/playstore_listings_10lang.md
+  /workspace/downloads/big-note-store-v1.0.1/playstore_listings_10lang.json
+  /workspace/downloads/big-note-store-v1.0.1/playstore_listings_10lang.md
 제한: 제목 30자, 간단한 설명 80자, 자세한 설명 4,000자, 출시 노트 500자.
 """
 import json
 import os
 
-STORE = "/workspace/downloads/big-note-store-v1.0.0"
+STORE = "/workspace/downloads/big-note-store-v1.0.1"
 OUT_JSON = os.path.join(STORE, "playstore_listings_10lang.json")
 OUT_MD = os.path.join(STORE, "playstore_listings_10lang.md")
 PKG = "com.jootaanim.bignote"
-VERSION = "1.0.0"
-VERSION_CODE = 1
+VERSION = "1.0.1"
+VERSION_CODE = 2
 PRIVACY = "https://jootaanim.github.io/big-note/privacy-policy.html"
 CONTACT = "https://jootaanim.github.io/big-note/contact.html"
 EMAIL = "psdus0331@gmail.com"
@@ -32,10 +32,10 @@ LISTINGS = [
 • 2sp씩 18~44sp 범위, 보기 편한 크기를 기본 글자 크기로 저장
 • 메모 카드와 편집 화면 모두 큰 글씨
 
-■ 검색 · 고정 · 컬러 라벨 5종
+■ 검색 · 고정 · 컬러 라벨 10종
 • 검색창에 단어만 넣으면 제목과 본문에서 바로 찾기
 • 중요한 메모는 고정(핀)해서 목록 맨 위에
-• 파랑 · 노랑 · 초록 · 빨강 · 보라 5가지 컬러 라벨로 색깔별 모아 보기
+• 파랑 · 노랑 · 초록 · 빨강 · 보라 · 분홍 · 주황 · 민트 · 회색 · 갈색 10가지 컬러 라벨로 색깔별 모아 보기
 • 메모마다 복사 · 공유 · 삭제 버튼
 
 ■ 음성 받아쓰기 · 소리 내어 읽기
@@ -66,7 +66,7 @@ LISTINGS = [
 • 개인정보처리방침: https://jootaanim.github.io/big-note/privacy-policy.html
 
 문의: 운영자 psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 첫 출시 — 18~44sp 큰 글씨 메모장, 검색·고정·컬러 라벨 5종, 받아쓰기·읽기, 체크리스트, 자동 저장, 테마 3종, 10개 언어",
+        "release_notes": "v1.0.1 업데이트 — 메모 컬러 라벨을 10종(파랑·노랑·초록·빨강·보라·분홍·주황·민트·회색·갈색)으로 늘리고 2줄×5개 선택기와 색상별 필터를 정리했습니다",
     },
     {
         "locale": "en-US", "language": "en", "title": "Simple Big Note",
@@ -80,10 +80,10 @@ Make the text bigger or smaller right away with the A- / A+ buttons (18–44sp),
 • 2sp steps across 18–44sp; save your favorite size as the default
 • Big type on both memo cards and the editor
 
-■ Search · Pin · 5 color labels
+■ Search · Pin · 10 color labels
 • Type a word in the search box to find it in titles and bodies instantly
 • Pin important notes to the top of the list
-• Five color labels — Blue, Yellow, Green, Red, Purple — to filter notes by color
+• Ten color labels — Blue, Yellow, Green, Red, Purple, Pink, Orange, Mint, Gray, Brown — to filter notes by color
 • Copy, Share and Delete buttons on every note
 
 ■ Voice dictation · Read aloud
@@ -114,7 +114,7 @@ Make the text bigger or smaller right away with the A- / A+ buttons (18–44sp),
 • Privacy policy: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Contact: developer psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 first release — 18–44sp big-text notes, search, pin, 5 color labels, dictation, read-aloud, checklists, autosave, 3 themes, 10 languages",
+        "release_notes": "v1.0.1 update — expanded note color labels to 10 (Blue, Yellow, Green, Red, Purple, Pink, Orange, Mint, Gray, Brown) with a 2×5 picker and color filters",
     },
     {
         "locale": "ja-JP", "language": "ja", "title": "シンプル大文字メモ帳",
@@ -128,10 +128,10 @@ A-／A+ボタンで文字を18〜44spまでその場で拡大・縮小。音声�
 • 2sp刻みで18〜44sp、見やすい大きさを標準の文字サイズとして保存
 • メモカードも編集画面も大きな文字
 
-■ 検索・固定・5色ラベル
+■ 検索・固定・10色ラベル
 • 検索欄に言葉を入れると、タイトルと本文からすぐに見つかります
 • 大事なメモは固定してリストの一番上へ
-• 青・黄・緑・赤・紫の5色ラベルで色ごとに絞り込み
+• 青・黄・緑・赤・紫・ピンク・オレンジ・ミント・グレー・茶色の10色ラベルで色ごとに絞り込み
 • メモごとにコピー・共有・削除ボタン
 
 ■ 音声入力・読み上げ
@@ -162,7 +162,7 @@ A-／A+ボタンで文字を18〜44spまでその場で拡大・縮小。音声�
 • プライバシーポリシー：https://jootaanim.github.io/big-note/privacy-policy.html
 
 お問い合わせ：運営者 psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 初回リリース — 18〜44spの大文字メモ帳、検索・固定・5色ラベル、音声入力・読み上げ、チェックリスト、自動保存、テーマ3種、10言語",
+        "release_notes": "v1.0.1 アップデート — メモの色ラベルを10色（青・黄・緑・赤・紫・ピンク・オレンジ・ミント・グレー・茶色）に拡大し、2行×5個の選択画面と色フィルターを整えました",
     },
     {
         "locale": "zh-TW", "language": "zh-TW", "title": "簡易大字記事本",
@@ -176,10 +176,10 @@ A-／A+ボタンで文字を18〜44spまでその場で拡大・縮小。音声�
 • 以 2sp 為單位，範圍 18~44sp；把順眼的大小存成預設字體大小
 • 記事卡片與編輯畫面都是大字
 
-■ 搜尋・置頂・5 種彩色標籤
+■ 搜尋・置頂・10 種彩色標籤
 • 在搜尋欄輸入詞語，立即從標題與內文找到
 • 重要記事可置頂在清單最上方
-• 藍、黃、綠、紅、紫 5 種彩色標籤，可依顏色篩選
+• 藍、黃、綠、紅、紫、粉紅、橘、薄荷、灰、棕 10 種彩色標籤，可依顏色篩選
 • 每則記事都有複製、分享、刪除按鈕
 
 ■ 語音輸入・朗讀
@@ -210,7 +210,7 @@ A-／A+ボタンで文字を18〜44spまでその場で拡大・縮小。音声�
 • 隱私權政策：https://jootaanim.github.io/big-note/privacy-policy.html
 
 聯絡：營運者 psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 首次推出 — 18~44sp 大字記事本、搜尋・置頂・5 種彩色標籤、語音輸入・朗讀、清單、自動儲存、3 種主題、10 種語言",
+        "release_notes": "v1.0.1 更新 — 記事彩色標籤擴充至 10 種（藍、黃、綠、紅、紫、粉紅、橘、薄荷、灰、棕），並提供 2 列×5 個選擇器與顏色篩選",
     },
     {
         "locale": "es-ES", "language": "es", "title": "Bloc de Notas Grande Simple",
@@ -224,10 +224,10 @@ Aumenta o reduce la letra al momento con los botones A- / A+ (18–44sp), escrib
 • Pasos de 2sp entre 18 y 44sp; guarda tu tamaño preferido como predeterminado
 • Letra grande tanto en las tarjetas como en el editor
 
-■ Buscar · Fijar · 5 etiquetas de color
+■ Buscar · Fijar · 10 etiquetas de color
 • Escribe una palabra en el buscador para encontrarla en títulos y textos
 • Fija las notas importantes arriba de la lista
-• Cinco etiquetas de color — azul, amarillo, verde, rojo y morado — para filtrar
+• Diez etiquetas de color — azul, amarillo, verde, rojo, morado, rosa, naranja, menta, gris y marrón — para filtrar
 • Botones de copiar, compartir y eliminar en cada nota
 
 ■ Dictado por voz · Leer en voz alta
@@ -258,7 +258,7 @@ Aumenta o reduce la letra al momento con los botones A- / A+ (18–44sp), escrib
 • Política de privacidad: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Contacto: operador psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 primera versión — notas en letra grande 18–44sp, búsqueda, fijar, 5 etiquetas de color, dictado, lectura en voz alta, listas, guardado automático, 3 temas, 10 idiomas",
+        "release_notes": "v1.0.1 actualización — etiquetas de color ampliadas a 10 (azul, amarillo, verde, rojo, morado, rosa, naranja, menta, gris y marrón) con selector de 2×5 y filtros por color",
     },
     {
         "locale": "pt-BR", "language": "pt-BR", "title": "Bloco de Notas Grande",
@@ -272,10 +272,10 @@ Aumente ou diminua a letra na hora com os botões A- / A+ (18–44sp), escreva f
 • Passos de 2sp entre 18 e 44sp; salve o tamanho preferido como padrão
 • Letras grandes tanto nos cartões quanto no editor
 
-■ Pesquisar · Fixar · 5 etiquetas de cor
+■ Pesquisar · Fixar · 10 etiquetas de cor
 • Digite uma palavra na busca para encontrá-la no título e no texto
 • Fixe notas importantes no topo da lista
-• Cinco etiquetas de cor — azul, amarelo, verde, vermelho e roxo — para filtrar
+• Dez etiquetas de cor — azul, amarelo, verde, vermelho, roxo, rosa, laranja, menta, cinza e marrom — para filtrar
 • Botões de copiar, compartilhar e excluir em cada nota
 
 ■ Ditado por voz · Ler em voz alta
@@ -306,7 +306,7 @@ Aumente ou diminua a letra na hora com os botões A- / A+ (18–44sp), escreva f
 • Política de privacidade: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Contato: operador psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 primeiro lançamento — notas em letras grandes 18–44sp, busca, fixar, 5 etiquetas de cor, ditado, leitura em voz alta, listas, salvamento automático, 3 temas, 10 idiomas",
+        "release_notes": "v1.0.1 atualização — etiquetas de cor ampliadas para 10 (azul, amarelo, verde, vermelho, roxo, rosa, laranja, menta, cinza e marrom) com seletor 2×5 e filtros por cor",
     },
     {
         "locale": "de-DE", "language": "de", "title": "Einfacher Großtext-Notizblock",
@@ -320,10 +320,10 @@ Vergrößern oder verkleinern Sie den Text sofort mit den Tasten A- / A+ (18–4
 • 2sp-Schritte von 18 bis 44sp; die Lieblingsgröße als Standard speichern
 • Große Schrift auf Notizkarten und im Editor
 
-■ Suchen · Anheften · 5 Farbetiketten
+■ Suchen · Anheften · 10 Farbetiketten
 • Ein Wort in die Suche tippen und es in Titel und Text sofort finden
 • Wichtige Notizen oben anheften
-• Fünf Farbetiketten — Blau, Gelb, Grün, Rot, Lila — zum Filtern
+• Zehn Farbetiketten — Blau, Gelb, Grün, Rot, Lila, Rosa, Orange, Minze, Grau, Braun — zum Filtern
 • Kopieren-, Teilen- und Löschen-Tasten an jeder Notiz
 
 ■ Sprachdiktat · Vorlesen
@@ -354,7 +354,7 @@ Vergrößern oder verkleinern Sie den Text sofort mit den Tasten A- / A+ (18–4
 • Datenschutzerklärung: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Kontakt: Betreiber psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 erste Version — Großtext-Notizen 18–44sp, Suche, Anheften, 5 Farbetiketten, Diktat, Vorlesen, Checklisten, Autospeicherung, 3 Designs, 10 Sprachen",
+        "release_notes": "v1.0.1 Update — Farbetiketten auf 10 erweitert (Blau, Gelb, Grün, Rot, Lila, Rosa, Orange, Minze, Grau, Braun) mit 2×5-Auswahl und Farbfiltern",
     },
     {
         "locale": "fr-FR", "language": "fr", "title": "Grand Bloc-Notes Simple",
@@ -368,10 +368,10 @@ Agrandissez ou réduisez le texte tout de suite avec les boutons A- / A+ (18–4
 • Par pas de 2sp de 18 à 44sp ; enregistrez la taille préférée comme taille par défaut
 • Grands caractères sur les cartes et dans l’éditeur
 
-■ Rechercher · Épingler · 5 étiquettes de couleur
+■ Rechercher · Épingler · 10 étiquettes de couleur
 • Tapez un mot dans la recherche pour le trouver dans le titre et le texte
 • Épinglez les notes importantes en haut de la liste
-• Cinq étiquettes — bleu, jaune, vert, rouge, violet — pour filtrer
+• Dix étiquettes — bleu, jaune, vert, rouge, violet, rose, orange, menthe, gris, marron — pour filtrer
 • Boutons copier, partager et supprimer sur chaque note
 
 ■ Dictée vocale · Lecture à voix haute
@@ -402,7 +402,7 @@ Agrandissez ou réduisez le texte tout de suite avec les boutons A- / A+ (18–4
 • Politique de confidentialité : https://jootaanim.github.io/big-note/privacy-policy.html
 
 Contact : exploitant psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 première version — notes en grands caractères 18–44sp, recherche, épinglage, 5 étiquettes de couleur, dictée, lecture à voix haute, listes, enregistrement auto, 3 thèmes, 10 langues",
+        "release_notes": "v1.0.1 mise à jour — étiquettes de couleur portées à 10 (bleu, jaune, vert, rouge, violet, rose, orange, menthe, gris, marron) avec sélecteur 2×5 et filtres par couleur",
     },
     {
         "locale": "id-ID", "language": "in", "title": "Catatan Huruf Besar Sederhana",
@@ -416,10 +416,10 @@ Perbesar atau perkecil huruf langsung dengan tombol A- / A+ (18–44sp), tulis d
 • Langkah 2sp dari 18 hingga 44sp; simpan ukuran favorit sebagai bawaan
 • Huruf besar di kartu catatan maupun di editor
 
-■ Cari · Sematkan · 5 label warna
+■ Cari · Sematkan · 10 label warna
 • Ketik kata di kotak pencarian untuk menemukannya di judul dan isi
 • Sematkan catatan penting di paling atas daftar
-• Lima label warna — biru, kuning, hijau, merah, ungu — untuk menyaring
+• Sepuluh label warna — biru, kuning, hijau, merah, ungu, merah muda, oranye, mint, abu-abu, cokelat — untuk menyaring
 • Tombol salin, bagikan, dan hapus di setiap catatan
 
 ■ Dikte suara · Bacakan
@@ -450,7 +450,7 @@ Perbesar atau perkecil huruf langsung dengan tombol A- / A+ (18–44sp), tulis d
 • Kebijakan privasi: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Kontak: operator psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 rilis pertama — catatan huruf besar 18–44sp, cari, sematkan, 5 label warna, dikte, bacakan, daftar centang, simpan otomatis, 3 tema, 10 bahasa",
+        "release_notes": "v1.0.1 pembaruan — label warna catatan diperluas menjadi 10 (biru, kuning, hijau, merah, ungu, merah muda, oranye, mint, abu-abu, cokelat) dengan pemilih 2×5 dan filter warna",
     },
     {
         "locale": "vi-VN", "language": "vi", "title": "Ghi Chú Chữ Lớn Đơn Giản",
@@ -464,10 +464,10 @@ Phóng to hoặc thu nhỏ chữ ngay lập tức bằng nút A- / A+ (18–44sp
 • Từng bước 2sp trong khoảng 18–44sp; lưu cỡ chữ ưa thích làm mặc định
 • Chữ lớn ở cả thẻ ghi chú lẫn màn hình soạn thảo
 
-■ Tìm kiếm · Ghim · 5 nhãn màu
+■ Tìm kiếm · Ghim · 10 nhãn màu
 • Nhập một từ vào ô tìm kiếm để thấy ngay trong tiêu đề và nội dung
 • Ghim ghi chú quan trọng lên đầu danh sách
-• Năm nhãn màu — xanh dương, vàng, xanh lá, đỏ, tím — để lọc theo màu
+• Mười nhãn màu — xanh dương, vàng, xanh lá, đỏ, tím, hồng, cam, bạc hà, xám, nâu — để lọc theo màu
 • Mỗi ghi chú có nút sao chép, chia sẻ, xóa
 
 ■ Đọc chính tả · Đọc to
@@ -498,7 +498,7 @@ Phóng to hoặc thu nhỏ chữ ngay lập tức bằng nút A- / A+ (18–44sp
 • Chính sách quyền riêng tư: https://jootaanim.github.io/big-note/privacy-policy.html
 
 Liên hệ: người vận hành psdus · psdus0331@gmail.com""",
-        "release_notes": "v1.0.0 bản phát hành đầu tiên — ghi chú chữ lớn 18–44sp, tìm kiếm, ghim, 5 nhãn màu, đọc chính tả, đọc to, danh sách, tự động lưu, 3 giao diện, 10 ngôn ngữ",
+        "release_notes": "v1.0.1 cập nhật — mở rộng nhãn màu ghi chú lên 10 màu (xanh dương, vàng, xanh lá, đỏ, tím, hồng, cam, bạc hà, xám, nâu) với bảng chọn 2×5 và bộ lọc theo màu",
     },
 ]
 

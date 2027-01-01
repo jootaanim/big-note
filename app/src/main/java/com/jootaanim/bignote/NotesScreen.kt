@@ -9,13 +9,14 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.jootaanim.bignote.MainActivity.Companion.MATCH
 import com.jootaanim.bignote.MainActivity.Companion.WRAP
 
-/** ‘메모’ 탭 — 검색 · 필터(전체/고정/컬러 라벨 5종) · 큰 카드 목록. */
+/** ‘메모’ 탭 — 검색 · 필터(전체/고정/컬러 라벨 10종) · 큰 카드 목록. */
 internal fun MainActivity.buildNotesScreen(): View {
     val p = palette()
     val col = LinearLayout(this).apply {
@@ -52,23 +53,18 @@ internal fun MainActivity.buildNotesScreen(): View {
     searchInput = search
     col.addView(search, matchWrap().apply { topMargin = dp(4f) })
 
-    // 필터 칩 — 전체 / 고정 / 컬러 라벨 5종 (모두 한눈에 보이게 여러 줄로 흐름 배치)
+    // 필터 칸 — 1행: 전체 · 고정 / 2행: 컬러 라벨 10종(가로 스크롤)
     val chipRow = FlowLayout(this, 6f, 6f).apply {
         tag = "filter_row"
     }
     filterChipViews.clear()
-    val entries = ArrayList<Pair<String, String>>()
-    entries.add(MemoLogic.FILTER_ALL to getString(R.string.filter_all))
-    entries.add(MemoLogic.FILTER_PINNED to getString(R.string.filter_pinned))
-    for (i in 0..4) entries.add("${MemoLogic.FILTER_COLOR_PREFIX}$i" to getString(AppThemes.labelNameRes(i)))
-    for ((idx, entry) in entries.withIndex()) {
-        val (key, label) = entry
+    fun addFilterChip(host: android.view.ViewGroup, key: String, label: String, tag: String, lp: LinearLayout.LayoutParams? = null) {
         val chip = pillButton(
             text = label,
             textColor = p.textSecondary,
             bg = p.bgAlt,
             strokeColor = p.divider,
-            tag = "filter_${if (idx < 2) key else "c${idx - 2}"}",
+            tag = tag,
             heightDp = 52f,
             radiusDp = 16f,
             sizeSp = 14.5f,
@@ -81,9 +77,30 @@ internal fun MainActivity.buildNotesScreen(): View {
             refreshMemoList()
         }
         filterChipViews[key] = chip
-        chipRow.addView(chip)
+        if (lp != null) host.addView(chip, lp) else host.addView(chip)
     }
+    addFilterChip(chipRow, MemoLogic.FILTER_ALL, getString(R.string.filter_all), "filter_${MemoLogic.FILTER_ALL}")
+    addFilterChip(chipRow, MemoLogic.FILTER_PINNED, getString(R.string.filter_pinned), "filter_${MemoLogic.FILTER_PINNED}")
     col.addView(chipRow, matchWrap().apply { topMargin = dp(8f) })
+
+    val colorScroll = HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false
+        isFillViewport = true
+        overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        tag = "filter_color_scroll"
+    }
+    val colorRow = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        tag = "filter_color_row"
+    }
+    for (i in 0 until AppThemes.LABEL_COUNT) {
+        val key = "${MemoLogic.FILTER_COLOR_PREFIX}$i"
+        val lp = LinearLayout.LayoutParams(WRAP, WRAP).apply { if (i > 0) leftMargin = dp(6f) }
+        addFilterChip(colorRow, key, getString(AppThemes.labelNameRes(i)), "filter_c$i", lp)
+    }
+    colorScroll.addView(colorRow, android.widget.FrameLayout.LayoutParams(WRAP, WRAP))
+    col.addView(colorScroll, matchWrap().apply { topMargin = dp(6f) })
 
     val listScroll = ScrollView(this).apply {
         isFillViewport = true
@@ -184,7 +201,7 @@ internal fun MainActivity.buildEmptyState(): View {
 /** 큰 카드 하나 — 컬러 라벨 띠 · 제목 · 미리보기 · 날짜 · 복사/공유/삭제. */
 internal fun MainActivity.buildMemoCard(m: Memo): View {
     val p = palette()
-    val labelColor = p.labelColors[m.color.coerceIn(0, 4)]
+    val labelColor = p.labelColors[AppThemes.clampLabel(m.color)]
     val sp = settings.fontSizeSp.toFloat()
 
     val card = LinearLayout(this).apply {

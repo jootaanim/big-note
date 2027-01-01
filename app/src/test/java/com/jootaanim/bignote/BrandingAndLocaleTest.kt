@@ -144,17 +144,19 @@ class BrandingAndLocaleTest {
                 R.string.contact_intro, R.string.contact_operator_label, R.string.contact_email_label,
                 R.string.contact_open_email, R.string.contact_copy_email, R.string.contact_page,
                 R.string.btn_close, R.string.share_chooser_title,
-                R.string.remove_ads_title, R.string.remove_ads_sub, R.string.remove_ads_button,
-                R.string.remove_ads_done_badge, R.string.remove_ads_done_sub, R.string.remove_ads_restore,
-                R.string.remove_ads_play_note, R.string.remove_ads_status_connecting,
-                R.string.remove_ads_status_connected, R.string.remove_ads_status_unavailable,
-                R.string.remove_ads_status_product_unavailable, R.string.remove_ads_status_purchasing,
-                R.string.remove_ads_status_pending, R.string.remove_ads_status_purchased,
-                R.string.remove_ads_status_restored, R.string.remove_ads_status_restore_empty,
-                R.string.remove_ads_status_canceled, R.string.remove_ads_status_failed,
-                R.string.remove_ads_status_already_owned,
+                R.string.color_0, R.string.color_1, R.string.color_2, R.string.color_3, R.string.color_4,
+                R.string.color_5, R.string.color_6, R.string.color_7, R.string.color_8, R.string.color_9,
             )) {
                 assertTrue("non-blank $tag ${c.getString(id)}", c.getString(id).isNotBlank())
+            }
+            // 컬러 라벨 10색 이름은 로케일마다 서로 다른 10개다
+            val colorNames = (0 until AppThemes.LABEL_COUNT).map { c.getString(AppThemes.labelNameRes(it)) }
+            assertEquals("10 distinct colors $tag: $colorNames", AppThemes.LABEL_COUNT, colorNames.distinct().size)
+            assertTrue("no blank color $tag", colorNames.none { it.isBlank() })
+            // 기존 5색 이름은 그대로 유지(하위 호환)
+            if (tag == "ko") {
+                assertEquals(listOf("파랑", "노랑", "초록", "빨강", "보라"), colorNames.take(5))
+                assertEquals(listOf("분홍", "주황", "민트", "회색", "갈색"), colorNames.drop(5))
             }
             assertEquals("v1.0.1", c.getString(R.string.app_version_label))
             assertEquals("psdus", c.getString(R.string.operator_name))
@@ -187,7 +189,7 @@ class BrandingAndLocaleTest {
             "operator_name", "contact_email", "app_package",
         )
         val rawDefault = stringKeys(File(res, "values/strings.xml"))
-        assertTrue("default keys >= 99 (${rawDefault.size})", rawDefault.size >= 99)
+        assertTrue("default keys >= 80 (${rawDefault.size})", rawDefault.size >= 80)
         val defaultStrings = rawDefault - untranslated
         assertTrue("untranslated keys present", rawDefault.containsAll(untranslated))
         assertEquals(defaultStrings, stringKeys(File(res, "values-ko/strings.xml")))
@@ -338,5 +340,38 @@ class BrandingAndLocaleTest {
                 assertFalse("$tag banned: $v", containsBanned(v))
             }
         }
+    }
+
+    // ───────────── 인앱 결제·광고 제거 0건 · 개인 정보 0건 ─────────────
+
+    @Test
+    fun noInAppBillingOrPersonalInfo_inAppSourceGradleDocs() {
+        val forbidden = listOf(
+            "billing", "remove_ads", "in-app purchase", "inapp", "인앱 결제",
+            "주환진", "박나연", "hjdandy3", "010-2532",
+        )
+        fun scan(file: File, hits: MutableList<String>) {
+            if (!file.isFile) return
+            val text = file.readText(Charsets.UTF_8).lowercase()
+            for (token in forbidden) {
+                if (text.contains(token.lowercase())) hits.add("${file.path}: $token")
+            }
+        }
+        val hits = ArrayList<String>()
+        val root = projectRoot()
+        val main = File(root, "app/src/main")
+        main.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "java", "xml") }.forEach { scan(it, hits) }
+        for (f in listOf(
+            File(root, "app/build.gradle.kts"), File(root, "build.gradle.kts"),
+            File(root, "settings.gradle.kts"), File(root, "README.md"),
+            File(root, "docs/index.html"), File(root, "docs/contact.html"),
+            File(root, "docs/privacy-policy.html"),
+        )) scan(f, hits)
+        assertTrue("금지된 인앱 결제·개인 정보 흔적: $hits", hits.isEmpty())
+
+        // 앱 모듈에는 인앱 결제 라이브러리 의존성이 없다 (무료 + AdMob 광고 전용)
+        val gradle = File(root, "app/build.gradle.kts").readText(Charsets.UTF_8)
+        assertTrue("AdMob 포함", gradle.contains("play-services-ads"))
+        assertFalse("billing 의존성 없음", gradle.lowercase().contains("billing"))
     }
 }

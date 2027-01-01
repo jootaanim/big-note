@@ -13,6 +13,11 @@
     <string name="color_2">綠色</string>
     <string name="color_3">紅色</string>
     <string name="color_4">紫色</string>
+    <string name="color_5">粉紅</string>
+    <string name="color_6">橘色</string>
+    <string name="color_7">薄荷</string>
+    <string name="color_8">灰色</string>
+    <string name="color_9">棕色</string>
     <string name="empty_title">還沒有記事</string>
     <string name="empty_body">在「新增」分頁用大字輕鬆寫下吧。</string>
     <string name="btn_write_new">寫新記事</string>
@@ -77,23 +82,4 @@
     <string name="btn_close">關閉</string>
     <string name="toast_cant_open_browser">無法開啟瀏覽器</string>
     <string name="share_chooser_title">分享記事</string>
-    <string name="remove_ads_title">移除廣告</string>
-    <string name="remove_ads_sub">購買一次後，這個 Google 帳號將永久不再顯示廣告。重新安裝 App 後，也可以用「恢復購買」找回。</string>
-    <string name="remove_ads_button">移除廣告 · %1$s</string>
-    <string name="remove_ads_done_badge">已移除廣告 ✓</string>
-    <string name="remove_ads_done_sub">不再顯示廣告。</string>
-    <string name="remove_ads_restore">恢復購買</string>
-    <string name="remove_ads_play_note">付款由 Google Play 處理。</string>
-    <string name="remove_ads_status_connecting">正在連線至 Google Play…</string>
-    <string name="remove_ads_status_connected">已連線至 Google Play。</string>
-    <string name="remove_ads_status_unavailable">目前無法連線至 Google Play，請稍後再試。</string>
-    <string name="remove_ads_status_product_unavailable">目前無法載入移除廣告商品，請稍後再試。</string>
-    <string name="remove_ads_status_purchasing">正在開啟付款畫面…</string>
-    <string name="remove_ads_status_pending">正在等待付款核准，核准後廣告會自動消失。</string>
-    <string name="remove_ads_status_purchased">已移除廣告。</string>
-    <string name="remove_ads_status_restored">已恢復先前的購買。</string>
-    <string name="remove_ads_status_restore_empty">沒有可恢復的購買紀錄。</string>
-    <string name="remove_ads_status_canceled">已取消購買。</string>
-    <string name="remove_ads_status_failed">無法完成購買，請稍後再試。</string>
-    <string name="remove_ads_status_already_owned">您已經購買此商品，正在載入購買紀錄…</string>
 </resources>

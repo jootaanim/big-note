@@ -122,6 +122,20 @@ class MemoLogicTest {
     }
 
     @Test
+    fun filterAndSort_supportsAllTenColorLabels() {
+        val ten = (0 until AppThemes.LABEL_COUNT).map { c ->
+            Memo(id = 10L + c, title = "색 $c", body = "본문", color = c, updatedAt = 1000L + c)
+        }
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            val got = MemoLogic.filterAndSort(ten, "", "c$c")
+            assertEquals(listOf(10L + c), got.map { it.id })
+        }
+        // 없는 색 필터는 빈 목록
+        assertTrue(MemoLogic.filterAndSort(ten, "", "c10").isEmpty())
+        assertEquals(AppThemes.LABEL_COUNT, MemoLogic.filterAndSort(ten, "", MemoLogic.FILTER_ALL).size)
+    }
+
+    @Test
     fun filterAndSort_searchesTitleAndBodyIgnoringCase() {
         assertEquals(listOf(3L, 1L), MemoLogic.filterAndSort(memos, "우유", MemoLogic.FILTER_ALL).map { it.id })
         assertEquals(listOf(2L), MemoLogic.filterAndSort(memos, "예약", MemoLogic.FILTER_ALL).map { it.id })

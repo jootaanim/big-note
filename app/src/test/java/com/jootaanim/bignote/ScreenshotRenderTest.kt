@@ -6,9 +6,6 @@ import android.graphics.Color
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.Purchase
 import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDateTime
@@ -27,8 +24,9 @@ import org.robolectric.annotation.GraphicsMode
  * Robolectric API 35 · 1080×1920(360×640dp xxhdpi) 환경에서 스토어용 스크린샷을 실제로 렌더해 PNG 로 저장한다.
  * 저장 위치: downloads/big-note-store-v1.0.1/screenshots/
  *  01_notes_light.png · 02_editor_light.png · 03_checklist_dark.png · 04_settings_light.png (광고 없음)
- * 그리고 downloads/big-note-store-v1.0.1/ 에 인앱 결제 스크린샷:
- *  remove_ads.png (구매 전 — 광고 제거 · ₩2,900 + 구매 복원) · ad_removed.png (구매 완료 — 광고 제거 완료 ✓ 배지)
+ * 그리고 v1.0.1 컬러 라벨 10종 검수용:
+ *  05_editor_colors_10.png (10색 선택기 2줄×5개) · 06_notes_10colors.png (10색 필터·카드 목록)
+ *  07_notes_all10cards.png (10색 카드 전체를 한 장에 이어 붙인 긴 이미지)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -50,20 +48,7 @@ class ScreenshotRenderTest {
             return File("build/screenshots").apply { mkdirs() }
         }
 
-    private val outDirV101: File
-        get() {
-            val env = System.getenv("SCREENSHOT_OUT_DIR")
-            val candidates = listOfNotNull(
-                env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/big-note-store-v1.0.1")
-                    .takeIf { File("/workspace/downloads").isDirectory },
-                File("build/screenshots-v1.0.1"),
-            )
-            for (dir in candidates) {
-                if (dir.isDirectory || dir.mkdirs()) return dir
-            }
-            return File("build/screenshots-v1.0.1").apply { mkdirs() }
-        }
+    private val colorNames = listOf("파랑", "노랑", "초록", "빨강", "보라", "분홍", "주황", "민트", "회색", "갈색")
 
     @Before
     fun setUp() {
@@ -101,13 +86,19 @@ class ScreenshotRenderTest {
         return bmp
     }
 
-    private fun save(bmp: Bitmap, name: String): File = saveIn(outDir, bmp, name)
-
-    private fun saveIn(dir: File, bmp: Bitmap, name: String): File {
-        val file = File(dir, name)
+    private fun save(bmp: Bitmap, name: String): File {
+        val file = File(outDir, name)
         FileOutputStream(file).use { out -> bmp.compress(Bitmap.CompressFormat.PNG, 100, out) }
         assertEquals(1080, bmp.width)
         assertEquals(1920, bmp.height)
+        assertTrue(file.length() > 10_000)
+        println("SCREENSHOT ${file.absolutePath} ${bmp.width}x${bmp.height} ${file.length()} bytes")
+        return file
+    }
+
+    private fun saveAny(bmp: Bitmap, name: String): File {
+        val file = File(outDir, name)
+        FileOutputStream(file).use { out -> bmp.compress(Bitmap.CompressFormat.PNG, 100, out) }
         assertTrue(file.length() > 10_000)
         println("SCREENSHOT ${file.absolutePath} ${bmp.width}x${bmp.height} ${file.length()} bytes")
         return file
@@ -129,6 +120,25 @@ class ScreenshotRenderTest {
         idle()
     }
 
+    /** 컬러 라벨 10색을 하나씩 쓴 메모 10건. */
+    private fun seedTenColorMemos(now: Long) {
+        val store = MemoStore(appContext())
+        store.clear()
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            val name = colorNames[c]
+            val t = now - (AppThemes.LABEL_COUNT - c) * 60_000L
+            store.save(
+                Memo(
+                    title = "${name} 메모",
+                    body = "${name} 색으로 표시한 큰 글씨 메모",
+                    color = c,
+                    createdAt = t,
+                    updatedAt = t,
+                )
+            )
+        }
+    }
+
     @Test
     fun renderStoreScreens() {
         seedSampleMemos(AppClock.nowMillis())
@@ -138,7 +148,7 @@ class ScreenshotRenderTest {
         // 01 — 라이트 테마 메모 목록 (핀 고정 카드 + 컬러 라벨 4장)
         save(captureBitmap(act), "01_notes_light.png")
 
-        // 02 — 라이트 테마 편집기 (큰 글씨 본문 + 가-/가+ 도구)
+        // 02 — 라이트 테마 편집기 (큰 글씨 본문 + 가-/가+ 도구 + 컬러 라벨 10종 선택기)
         clickTag(act, "memo_card_1")
         save(captureBitmap(act), "02_editor_light.png")
 
@@ -158,27 +168,30 @@ class ScreenshotRenderTest {
         save(captureBitmap(act), "04_settings_light.png")
     }
 
-    /** v1.0.1 인앱 결제 스크린샷 2장 — 구매 전 '광고 제거' 카드와 구매 완료 '광고 제거 완료 ✓' 배지. */
     @Test
-    fun renderRemoveAdsScreens() {
-        clearPrefs()
+    fun renderTenColorLabelScreens() {
+        seedTenColorMemos(AppClock.nowMillis())
         val act = launchMain()
-        clickTag(act, "tab_settings")
-        layoutFull(act)
-        // Play 연결 + 실시간 가격(₩2,900) 상태
-        BillingManager.latestForTest?.simulateConnectedForTest("₩2,900")
         idle()
-        saveIn(outDirV101, captureBitmap(act), "remove_ads.png")
 
-        // 구매 완료 — '광고 제거 완료 ✓' 배지 + 가격 버튼 숨김
-        val json = "{\"orderId\":\"GPA.0000-0000-0000-00000\",\"packageName\":\"com.jootaanim.bignote\"," +
-            "\"productId\":\"remove_ads\",\"purchaseTime\":1767000000000,\"purchaseState\":0," +
-            "\"purchaseToken\":\"tok-screenshot\",\"acknowledged\":false,\"quantity\":1}"
-        val purchase = Purchase(json, "test-signature")
-        val result = BillingResult.newBuilder().setResponseCode(BillingClient.BillingResponseCode.OK).build()
-        BillingManager.latestForTest?.simulatePurchasesUpdatedForTest(result, listOf(purchase))
-        idle()
-        saveIn(outDirV101, captureBitmap(act), "ad_removed.png")
-        act.finish()
+        // 06 — 10색 필터 칩과 다양한 색상의 메모 카드가 보이는 목록 화면
+        val list = captureBitmap(act)
+        save(list, "06_notes_10colors.png")
+
+        // 07 — 10색 카드 전체를 한 장에 (스크롤 안 목록 컨테이너 전체를 그림)
+        val listContainer = findTag(act.window.decorView, "memo_list")!!
+        assertTrue("list container height=${listContainer.height}", listContainer.height > 1920)
+        val full = Bitmap.createBitmap(listContainer.width, listContainer.height, Bitmap.Config.ARGB_8888)
+        val fullCanvas = Canvas(full)
+        fullCanvas.drawColor(Color.WHITE)
+        listContainer.draw(fullCanvas)
+        saveAny(full, "07_notes_all10cards.png")
+
+        // 05 — 10색 선택기(2줄 × 5개)가 모두 보이는 편집 화면
+        clickTag(act, "tab_new")
+        layoutFull(act)
+        // 두 번째 줄의 한 색(분홍, 5번)을 골라 ✓ 표시가 옮겨진 모습
+        clickTag(act, "color_chip_5")
+        save(captureBitmap(act), "05_editor_colors_10.png")
     }
 }

@@ -103,4 +103,33 @@ class StoreTest {
             .putString(MemoStore.KEY_MEMOS, "{not json").commit()
         assertTrue(MemoStore(appContext()).all().isEmpty())
     }
+
+    @Test
+    fun memoStore_allTenColorsRoundTrip_legacyAndOutOfRange() {
+        val store = MemoStore(appContext())
+        val ids = ArrayList<Long>()
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            ids.add(store.save(Memo(title = "색 $c", body = "본문 $c", color = c)).id)
+        }
+        // 새 저장소 객체로 다시 읽어도 10색 그대로
+        val reloaded = MemoStore(appContext())
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            assertEquals(c, reloaded.get(ids[c])!!.color)
+        }
+
+        // 기존 v1.0.0 형식(0~4, color 키 없음)도 그대로 읽힌다
+        val legacy = "[" +
+            "{\"id\":101,\"title\":\"예전 메모\",\"body\":\"본문\",\"color\":4}," +
+            "{\"id\":102,\"title\":\"색 없는 메모\",\"body\":\"본문\"}," +
+            "{\"id\":103,\"title\":\"범위 밖\",\"body\":\"본문\",\"color\":99}," +
+            "{\"id\":104,\"title\":\"음수\",\"body\":\"본문\",\"color\":-3}" +
+            "]"
+        appContext().getSharedPreferences(MemoStore.PREFS_NAME, 0).edit()
+            .putString(MemoStore.KEY_MEMOS, legacy).commit()
+        val old = MemoStore(appContext())
+        assertEquals(4, old.get(101L)!!.color)
+        assertEquals(0, old.get(102L)!!.color)
+        assertEquals(9, old.get(103L)!!.color)
+        assertEquals(0, old.get(104L)!!.color)
+    }
 }

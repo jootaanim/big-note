@@ -117,7 +117,7 @@ object MemoLogic {
         return if (one.length > maxChars) one.take(maxChars) + "…" else one
     }
 
-    /** 검색어 + 필터(전체/고정/색상 0..4) 적용 후 정렬 — 고정 먼저, 최신 수정 순. */
+    /** 검색어 + 필터(전체/고정/색상 0..9) 적용 후 정렬 — 고정 먼저, 최신 수정 순. */
     fun filterAndSort(memos: List<Memo>, query: String, filter: String): List<Memo> {
         val q = query.trim().lowercase()
         val filtered = memos.filter { m ->

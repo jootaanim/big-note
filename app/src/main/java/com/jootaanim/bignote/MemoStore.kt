@@ -4,7 +4,7 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** 메모 한 건. color 는 0..4 컬러 라벨, checklist 는 체크리스트 모드 여부. */
+/** 메모 한 건. color 는 0..9 컬러 라벨, checklist 는 체크리스트 모드 여부. */
 data class Memo(
     val id: Long = 0L,
     val title: String = "",
@@ -87,7 +87,7 @@ class MemoStore(context: Context) {
                     id = o.optLong("id", 0L),
                     title = o.optString("title", ""),
                     body = o.optString("body", ""),
-                    color = o.optInt("color", 0).coerceIn(0, 4),
+                    color = AppThemes.clampLabel(o.optInt("color", 0)),
                     pinned = o.optBoolean("pinned", false),
                     checklist = o.optBoolean("checklist", false),
                     createdAt = o.optLong("createdAt", 0L),

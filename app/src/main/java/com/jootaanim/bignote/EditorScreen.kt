@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -19,7 +20,7 @@ import com.jootaanim.bignote.MainActivity.Companion.WRAP
 /**
  * ‘새 메모’ 탭 = 편집기.
  * 위에서부터: 헤더(제목·자동 저장 표시·ⓘ) → 가-/가+ 크기 조절·받아쓰기·읽기·체크리스트·고정 →
- * 컬러 라벨 5종 → 복사·공유·삭제 → 큰 글씨 제목·본문(또는 체크리스트).
+ * 컬러 라벨 10종(2줄×5개) → 복사·공유·삭제 → 큰 글씨 제목·본문(또는 체크리스트).
  */
 internal fun MainActivity.buildEditorScreen(): View {
     val p = palette()
@@ -31,7 +32,7 @@ internal fun MainActivity.buildEditorScreen(): View {
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setBackgroundColor(p.bg)
-        setPadding(dp(16f), dp(4f), dp(16f), dp(8f))
+        setPadding(dp(16f), dp(2f), dp(16f), dp(4f))
         tag = "editor_screen"
     }
 
@@ -119,35 +120,51 @@ internal fun MainActivity.buildEditorScreen(): View {
     )
     pinBtn.setOnClickListener { togglePin() }
     toolbar.addView(pinBtn)
-    col.addView(toolbar, matchWrap().apply { topMargin = dp(4f) })
+    col.addView(toolbar, matchWrap().apply { topMargin = dp(2f) })
 
-    // ── 컬러 라벨 5종 ──
-    val colors = FlowLayout(this, 8f, 6f).apply { tag = "editor_colors" }
-    for (i in 0..4) {
-        val selected = draft.color == i
-        val chip = TextView(this).apply {
-            text = if (selected) "✓" else ""
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            setTextColor(p.labelCheck[i])
-            typeface = boldTypeface()
-            includeFontPadding = false
-            isClickable = true
-            isFocusable = true
-            contentDescription = getString(AppThemes.labelNameRes(i))
-            tag = "color_chip_$i"
-            background = circleDrawable(
-                p.labelColors[i],
-                if (selected) 3.5f else 0f,
-                if (selected) p.text else 0,
-            )
-            minimumWidth = dp(52f)
-            minimumHeight = dp(52f)
-            setOnClickListener { pickColor(i) }
-        }
-        colors.addView(chip, LinearLayout.LayoutParams(dp(52f), dp(52f)))
+    // ── 컬러 라벨 10종 — 2줄 × 5개 균등 그리드, 선택한 색에 ✓ 표시 ──
+    val colors = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        tag = "editor_colors"
     }
-    col.addView(colors, matchWrap().apply { topMargin = dp(4f) })
+    val perRow = 5
+    for (rowIdx in 0 until (AppThemes.LABEL_COUNT + perRow - 1) / perRow) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            tag = "editor_color_row_$rowIdx"
+        }
+        for (colIdx in 0 until perRow) {
+            val i = rowIdx * perRow + colIdx
+            if (i >= AppThemes.LABEL_COUNT) break
+            val selected = draft.color == i
+            val chip = TextView(this).apply {
+                text = if (selected) "✓" else ""
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+                setTextColor(p.labelCheck[i])
+                typeface = boldTypeface()
+                includeFontPadding = false
+                isClickable = true
+                isFocusable = true
+                contentDescription = getString(AppThemes.labelNameRes(i))
+                tag = "color_chip_$i"
+                background = circleDrawable(
+                    p.labelColors[i],
+                    if (selected) 3.5f else 0f,
+                    if (selected) p.text else 0,
+                )
+                minimumWidth = dp(52f)
+                minimumHeight = dp(52f)
+                setOnClickListener { pickColor(i) }
+            }
+            // 칸은 5등분해 균등 배치하고, 색 동그라미는 52dp 정원으로 가운데 둔다.
+            val cell = FrameLayout(this)
+            cell.addView(chip, FrameLayout.LayoutParams(dp(52f), dp(52f), Gravity.CENTER))
+            row.addView(cell, LinearLayout.LayoutParams(0, dp(52f), 1f))
+        }
+        colors.addView(row, matchWrap().apply { if (rowIdx > 0) topMargin = dp(2f) })
+    }
+    col.addView(colors, matchWrap().apply { topMargin = dp(2f) })
 
     // ── 복사 · 공유 · 삭제 ──
     val actions = LinearLayout(this).apply {
@@ -172,7 +189,7 @@ internal fun MainActivity.buildEditorScreen(): View {
     actions.addView(copyBtn, LinearLayout.LayoutParams(0, WRAP, 1f))
     actions.addView(shareBtn, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(6f) })
     actions.addView(deleteBtn, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(6f) })
-    col.addView(actions, matchWrap().apply { topMargin = dp(4f) })
+    col.addView(actions, matchWrap().apply { topMargin = dp(2f) })
 
     // ── 종이 카드: 제목 + 본문(또는 체크리스트) ──
     val paper = LinearLayout(this).apply {
@@ -252,7 +269,7 @@ internal fun MainActivity.buildEditorScreen(): View {
     val addRow = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(0, dp(8f), 0, 0)
+        setPadding(0, dp(4f), 0, 0)
     }
     val addInput = EditText(this).apply {
         hint = getString(R.string.checklist_add_hint)
@@ -287,7 +304,7 @@ internal fun MainActivity.buildEditorScreen(): View {
 
     col.addView(paper, LinearLayout.LayoutParams(MATCH, 0).apply {
         weight = 1f
-        topMargin = dp(8f)
+        topMargin = dp(4f)
     })
 
     if (draft.checklist) rebuildChecklist(clHost)
@@ -322,7 +339,7 @@ internal fun MainActivity.rebuildChecklist(host: LinearLayout) {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(56f)
+            minimumHeight = dp(52f)
             tag = "checklist_item_$i"
         }
         val cb = CheckBox(this).apply {

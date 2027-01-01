@@ -182,11 +182,12 @@ class MainActivityTest {
     }
 
     @Test
-    fun filterChips_filterByPinnedAndFiveColorLabels() {
+    fun filterChips_filterByPinnedAndTenColorLabels() {
         seedSampleMemos(AppClock.nowMillis())
         val act = launchMain()
         layoutActivity(act)
-        for (i in 0..4) assertNotNull(findTag(decor(act), "filter_c$i"))
+        // 컬러 라벨 필터는 10색 모두 있다
+        for (i in 0 until AppThemes.LABEL_COUNT) assertNotNull(findTag(decor(act), "filter_c$i"))
 
         clickTag(decor(act), "filter_pinned")
         assertEquals(listOf(1L), cardIds(act))
@@ -205,6 +206,34 @@ class MainActivityTest {
         // 선택한 칩은 강조색으로 표시된다
         val chip = findTag(decor(act), "filter_all") as TextView
         assertEquals(act.palette().onAccent, chip.currentTextColor)
+    }
+
+    @Test
+    fun filterChips_allTenColors_matchTheirOwnMemos() {
+        val store = MemoStore(appContext())
+        store.clear()
+        val now = AppClock.nowMillis()
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            store.save(
+                Memo(
+                    title = "색상 $c", body = "본문 $c", color = c,
+                    createdAt = now - (AppThemes.LABEL_COUNT - c) * 1000L,
+                    updatedAt = now - (AppThemes.LABEL_COUNT - c) * 1000L,
+                )
+            )
+        }
+        val act = launchMain()
+        layoutActivity(act)
+        assertEquals(AppThemes.LABEL_COUNT, cardIds(act).size)
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            clickTag(decor(act), "filter_c$c")
+            assertEquals("filter_c$c", listOf((c + 1).toLong()), cardIds(act))
+            // 카드의 컬러 라벨 이름이 그 색 이름과 같다
+            val name = text(act, "memo_card_color_${c + 1}").text.toString()
+            assertTrue("$name", name.contains(appContext().getString(AppThemes.labelNameRes(c))))
+        }
+        clickTag(decor(act), "filter_all")
+        assertEquals(AppThemes.LABEL_COUNT, cardIds(act).size)
     }
 
     @Test
@@ -380,6 +409,103 @@ class MainActivityTest {
         clickTag(decor(act), "tab_notes")
         assertNotNull(findTag(decor(act), "memo_pin_badge_1"))
         assertTrue(text(act, "memo_card_color_1").text.toString().contains("빨강"))
+    }
+
+    @Test
+    fun editor_colorSelector_showsTenColorsInTwoRowsOfFive_withNamesAndCheckMark() {
+        val act = launchMain()
+        openNewEditor(act)
+        layoutActivity(act)
+        val grid = findTag(decor(act), "editor_colors")
+        assertNotNull(grid)
+        val row0 = findTag(decor(act), "editor_color_row_0") as ViewGroup
+        val row1 = findTag(decor(act), "editor_color_row_1") as ViewGroup
+        assertEquals(5, row0.childCount)
+        assertEquals(5, row1.childCount)
+
+        val names = ArrayList<String>()
+        for (i in 0 until AppThemes.LABEL_COUNT) {
+            val chip = findTag(decor(act), "color_chip_$i") as TextView
+            // 52dp 정원 터치 영역
+            assertEquals(act.dp(52f), chip.width)
+            assertEquals(act.dp(52f), chip.height)
+            names.add(chip.contentDescription.toString())
+            assertEquals(if (i == 0) "✓" else "", chip.text.toString())
+        }
+        // 10색 이름은 모두 서로 다르고 비어 있지 않다
+        assertEquals(AppThemes.LABEL_COUNT, names.distinct().size)
+        assertTrue(names.none { it.isBlank() })
+        assertTrue(names.containsAll(listOf("파랑", "노랑", "초록", "빨강", "보라", "분홍", "주황", "민트", "회색", "갈색")))
+
+        // 마지막 색(9)을 고르면 ✓ 가 그 칸으로 옮긴다
+        clickTag(decor(act), "color_chip_9")
+        assertEquals(9, act.editorDraft!!.color)
+        assertEquals("✓", (findTag(decor(act), "color_chip_9") as TextView).text.toString())
+        assertEquals("", (findTag(decor(act), "color_chip_0") as TextView).text.toString())
+        val selBg = (findTag(decor(act), "color_chip_9")!!.background as android.graphics.drawable.GradientDrawable)
+        assertNotNull(selBg)
+    }
+
+    @Test
+    fun allTenColors_saveReopenAndShowOnCards_stripeAndLabel() {
+        val act = launchMain()
+        val palette = act.palette()
+        for (c in 0 until AppThemes.LABEL_COUNT) {
+            clickTag(decor(act), "tab_new")
+            (findTag(decor(act), "editor_title_input") as EditText).setText("색상 메모 $c")
+            (findTag(decor(act), "editor_body_input") as EditText).setText("본문 $c")
+            layoutActivity(act)
+            clickTag(decor(act), "color_chip_$c")
+            assertEquals(c, act.editorDraft!!.color)
+            val savedId = act.activeMemoId!!
+            assertEquals(c, MemoStore(appContext()).get(savedId)!!.color)
+            // ✓ 표시는 고른 색 한 곳에만
+            for (i in 0 until AppThemes.LABEL_COUNT) {
+                val t = (findTag(decor(act), "color_chip_$i") as TextView).text.toString()
+                assertEquals("chip $i when color $c", if (i == c) "✓" else "", t)
+            }
+
+            // 목록 카드 — 띠 색·라벨 이름이 그 색과 일치
+            clickTag(decor(act), "tab_notes")
+            layoutActivity(act)
+            val stripe = findTag(decor(act), "memo_stripe_$savedId")!!
+            assertEquals(palette.labelColors[c], (stripe.background as ColorDrawable).color)
+            val label = text(act, "memo_card_color_$savedId").text.toString()
+            assertTrue("$label", label.contains(appContext().getString(AppThemes.labelNameRes(c))))
+
+            // 카드를 다시 열어도 그 색이 그대로 선택되어 있다
+            clickTag(decor(act), "memo_card_$savedId")
+            layoutActivity(act)
+            assertEquals(c, act.editorDraft!!.color)
+            assertEquals("✓", (findTag(decor(act), "color_chip_$c") as TextView).text.toString())
+        }
+        assertEquals(AppThemes.LABEL_COUNT, MemoStore(appContext()).all().size)
+    }
+
+    @Test
+    fun allTenColors_surviveAppRelaunch() {
+        val first = launchMain()
+        clickTag(decor(first), "tab_new")
+        (findTag(decor(first), "editor_title_input") as EditText).setText("다시 열어도")
+        (findTag(decor(first), "editor_body_input") as EditText).setText("갈색 메모")
+        layoutActivity(first)
+        clickTag(decor(first), "color_chip_9")
+        assertEquals(9, MemoStore(appContext()).get(1L)!!.color)
+        first.finish()
+        idle()
+
+        // 앱을 새로 연 것처럼 다시 실행 — 저장된 9번 색이 그대로 남아 있다
+        val second = launchMain()
+        layoutActivity(second)
+        assertEquals(9, MemoStore(appContext()).get(1L)!!.color)
+        assertEquals(
+            second.palette().labelColors[9],
+            ((findTag(decor(second), "memo_stripe_1")!!.background) as ColorDrawable).color,
+        )
+        clickTag(decor(second), "memo_card_1")
+        layoutActivity(second)
+        assertEquals(9, second.editorDraft!!.color)
+        assertEquals("✓", (findTag(decor(second), "color_chip_9") as TextView).text.toString())
     }
 
     // ───────────── 편집기: 음성 받아쓰기 ─────────────
@@ -723,6 +849,7 @@ class MainActivityTest {
             listOf(
                 "btn_info_header", "search_input", "filter_all", "filter_pinned",
                 "filter_c0", "filter_c1", "filter_c2", "filter_c3", "filter_c4",
+                "filter_c5", "filter_c6", "filter_c7", "filter_c8", "filter_c9",
                 "card_copy_1", "card_share_1", "card_delete_1",
                 "tab_notes", "tab_new", "tab_settings",
             )
@@ -742,6 +869,7 @@ class MainActivityTest {
             listOf(
                 "btn_font_minus", "btn_font_plus", "btn_dictate", "btn_read", "btn_checklist", "btn_pin",
                 "color_chip_0", "color_chip_1", "color_chip_2", "color_chip_3", "color_chip_4",
+                "color_chip_5", "color_chip_6", "color_chip_7", "color_chip_8", "color_chip_9",
                 "btn_editor_copy", "btn_editor_share", "btn_editor_delete", "btn_info_header",
                 "tab_notes", "tab_new", "tab_settings",
             )
@@ -753,7 +881,6 @@ class MainActivityTest {
             listOf(
                 "font_size_minus", "font_size_plus", "theme_light", "theme_dark", "theme_high_contrast",
                 "line_0", "line_1", "line_2", "btn_language", "btn_contact_info", "btn_privacy_policy",
-                "remove_ads_price_btn", "remove_ads_restore_btn",
             )
         )
     }
