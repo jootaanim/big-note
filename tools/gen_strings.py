@@ -13,7 +13,7 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/4529747140"
 PRIVACY_URL = "https://jootaanim.github.io/big-note/privacy-policy.html"
 CONTACT_URL = "https://jootaanim.github.io/big-note/contact.html"
-VERSION_LABEL = "v1.0.1"
+VERSION_LABEL = "v1.0.2"
 
 LANGS = [
     ("values", 0),          # en (default)
@@ -274,6 +274,38 @@ k("toast_cant_open_browser", "Couldn’t open the browser", "브라우저를 열
 k("share_chooser_title", "Share note", "메모 공유", "メモを共有", "分享記事", "Compartir nota",
   "Compartilhar nota", "Notiz teilen", "Partager la note", "Bagikan catatan", "Chia sẻ ghi chú")
 
+# ── 가이드 14번 · 16번: 설정 맨 위 ‘앱 공유하기’ · ‘개발자의 다른 앱 보기’ ──
+k("section_share_more", "Share & more", "앱 공유 · 더 보기", "共有・その他", "分享・更多",
+  "Compartir y más", "Compartilhar e mais", "Teilen & mehr", "Partager et plus",
+  "Bagikan & lainnya", "Chia sẻ & thêm")
+k("btn_share_app", "Share app", "앱 공유하기", "アプリを共有", "分享 App", "Compartir app",
+  "Compartilhar app", "App teilen", "Partager l’app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("btn_dev_apps", "See developer's other apps", "개발자의 다른 앱 보기", "開発者のほかのアプリを見る",
+  "查看開發者的其他 App", "Ver otras apps del desarrollador", "Ver outros apps do desenvolvedor",
+  "Andere Apps des Entwicklers ansehen", "Voir les autres apps du développeur",
+  "Lihat aplikasi lain dari pengembang", "Xem ứng dụng khác của nhà phát triển")
+k("share_app_tagline",
+  "A big-letter memo app for writing comfortably in large type",
+  "18~44sp 큰 글씨로 편하게 적는 초간단 메모장",
+  "18〜44spの大きな文字で快適に書けるシンプルなメモ帳",
+  "用 18~44sp 大字輕鬆書寫的簡單記事本",
+  "Un bloc de notas sencillo para escribir cómodamente en letra grande (18–44 sp)",
+  "Um bloco de notas simples para escrever com conforto em letras grandes (18–44 sp)",
+  "Ein einfacher Notizblock zum bequemen Schreiben in großer Schrift (18–44 sp)",
+  "Un bloc-notes simple pour écrire confortablement en gros caractères (18–44 sp)",
+  "Aplikasi catatan sederhana untuk menulis nyaman dengan huruf besar (18–44 sp)",
+  "Ứng dụng ghi chú đơn giản để viết thoải mái bằng chữ lớn (18–44 sp)")
+k("share_app_message", r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s",
+  r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s",
+  r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s", r"%1$s\n%2$s\n%3$s")
+k("share_app_chooser_title", "Share app", "앱 공유하기", "アプリを共有", "分享 App", "Compartir app",
+  "Compartilhar app", "App teilen", "Partager l’app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("toast_share_app_failed", "No app available to share", "공유할 앱을 찾을 수 없어요",
+  "共有できるアプリが見つかりませんでした", "找不到可分享的 App",
+  "No hay ninguna app disponible para compartir", "Nenhum app disponível para compartilhar",
+  "Keine App zum Teilen gefunden", "Aucune app disponible pour partager",
+  "Tidak ada aplikasi untuk membagikan", "Không có ứng dụng nào để chia sẻ")
+
 # non-translatable (기본 values/strings.xml 에만 기록)
 NON_TRANSLATABLE = [
     ("privacy_policy_url", PRIVACY_URL),
@@ -283,6 +315,8 @@ NON_TRANSLATABLE = [
     ("operator_name", "psdus"),
     ("contact_email", "psdus0331@gmail.com"),
     ("app_package", "com.jootaanim.bignote"),
+    ("play_store_url", "https://play.google.com/store/apps/details?id=com.jootaanim.bignote"),
+    ("dev_page_url", "https://jootaanim.github.io/"),
 ]
 
 HEADER = {

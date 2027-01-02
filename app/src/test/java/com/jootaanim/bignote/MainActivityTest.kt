@@ -639,7 +639,7 @@ class MainActivityTest {
         clickTag(decor(act), "tab_settings")
         assertEquals(MainActivity.TAB_SETTINGS, act.tab)
         assertNotNull(findTag(decor(act), "settings_screen"))
-        assertEquals("v1.0.1", text(act, "app_version").text.toString())
+        assertEquals("v1.0.2", text(act, "app_version").text.toString())
 
         clickTag(decor(act), "tab_notes")
         assertEquals(MainActivity.TAB_NOTES, act.tab)
@@ -702,9 +702,14 @@ class MainActivityTest {
             layoutActivity(act)
             assertEquals(act.pageHost.bottom, act.bannerSlot.top)
             assertTrue(act.bannerSlot.bottom <= act.tabBar.top)
-            val info = findTag(decor(act), "btn_info_header") ?: findTag(decor(act), "btn_contact_info")!!
-            assertTrue("info bottom=${info.bottom} banner top=${act.bannerSlot.top}", info.bottom <= act.bannerSlot.top)
-            assertTrue(act.pageHost.top <= info.top)
+            val anchorTag = when (act.tab) {
+                MainActivity.TAB_NOTES -> "header_title"
+                MainActivity.TAB_EDITOR -> "editor_heading"
+                else -> "settings_title"
+            }
+            val anchor = findTag(decor(act), anchorTag)!!
+            assertTrue("$anchorTag bottom=${anchor.bottom} banner top=${act.bannerSlot.top}", anchor.bottom <= act.bannerSlot.top)
+            assertTrue(act.pageHost.top <= anchor.top)
         }
         checkTab()
         clickTag(decor(act), "tab_new")
@@ -784,9 +789,14 @@ class MainActivityTest {
     // ───────────── 문의하기 · 앱 정보 ─────────────
 
     @Test
-    fun infoDialog_headerAndSettings_showsContactDetailsAndActions() {
+    fun infoDialog_fromSettings_showsContactDetailsAndActions() {
         val act = launchMain()
-        clickTag(decor(act), "btn_info_header")
+        // 가이드 15번 — 헤더 ⓘ 버튼은 없다. 문의하기 · 앱 정보는 설정 탭에서만 연다.
+        assertNull("헤더 ⓘ 버튼 없음", findTag(decor(act), "btn_info_header"))
+        clickTag(decor(act), "tab_settings")
+        assertNotNull(findTag(decor(act), "btn_contact_info"))
+        assertNotNull(findTag(decor(act), "btn_privacy_policy"))
+        clickTag(decor(act), "btn_contact_info")
         idle()
         val dialog = ShadowDialog.getLatestDialog() as AlertDialog
         assertTrue(dialog.isShowing)
@@ -813,17 +823,6 @@ class MainActivityTest {
         assertEquals("mailto:psdus0331@gmail.com", started.data.toString())
         dialog.dismiss()
 
-        // 설정 → 문의하기 · 앱 정보 로도 같은 다이얼로그가 열린다
-        clickTag(decor(act), "tab_settings")
-        assertNotNull(findTag(decor(act), "btn_contact_info"))
-        assertNotNull(findTag(decor(act), "btn_privacy_policy"))
-        clickTag(decor(act), "btn_contact_info")
-        idle()
-        val second = ShadowDialog.getLatestDialog()
-        assertNotNull(second)
-        assertTrue(second.isShowing)
-        second.dismiss()
-
         // 개인정보처리방침 → URL 열기 인텐트
         clickTag(decor(act), "btn_privacy_policy")
         val urlIntent = shadowOf(act).nextStartedActivity
@@ -847,7 +846,7 @@ class MainActivityTest {
         }
         assertMin(
             listOf(
-                "btn_info_header", "search_input", "filter_all", "filter_pinned",
+                "search_input", "filter_all", "filter_pinned",
                 "filter_c0", "filter_c1", "filter_c2", "filter_c3", "filter_c4",
                 "filter_c5", "filter_c6", "filter_c7", "filter_c8", "filter_c9",
                 "card_copy_1", "card_share_1", "card_delete_1",
@@ -870,7 +869,7 @@ class MainActivityTest {
                 "btn_font_minus", "btn_font_plus", "btn_dictate", "btn_read", "btn_checklist", "btn_pin",
                 "color_chip_0", "color_chip_1", "color_chip_2", "color_chip_3", "color_chip_4",
                 "color_chip_5", "color_chip_6", "color_chip_7", "color_chip_8", "color_chip_9",
-                "btn_editor_copy", "btn_editor_share", "btn_editor_delete", "btn_info_header",
+                "btn_editor_copy", "btn_editor_share", "btn_editor_delete",
                 "tab_notes", "tab_new", "tab_settings",
             )
         )
@@ -879,6 +878,7 @@ class MainActivityTest {
         layoutActivity(act)
         assertMin(
             listOf(
+                "btn_share_app", "btn_dev_apps",
                 "font_size_minus", "font_size_plus", "theme_light", "theme_dark", "theme_high_contrast",
                 "line_0", "line_1", "line_2", "btn_language", "btn_contact_info", "btn_privacy_policy",
             )

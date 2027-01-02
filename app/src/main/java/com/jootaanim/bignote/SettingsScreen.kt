@@ -12,7 +12,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** ‘설정’ 화면 — 기본 글자 크기 · 테마 3종 · 줄 간격 · 언어 · 문의/앱 정보 · 개인정보처리방침. */
+/** ‘설정’ 화면 — 앱 공유, 기본 글자 크기 · 테마 3종 · 줄 간격 · 언어 · 문의/앱 정보 · 개인정보처리방침. */
 internal fun MainActivity.buildSettingsScreen(): View {
     val p = palette()
     val col = LinearLayout(this).apply {
@@ -27,19 +27,33 @@ internal fun MainActivity.buildSettingsScreen(): View {
         },
         matchWrap(),
     )
-    col.addView(
-        styledText(getString(R.string.settings_subtitle), 12.5f, p.textSecondary).apply {
-            setPadding(0, dp(4f), 0, 0)
-        },
-        matchWrap(),
-    )
-
-    col.addView(buildFontSizeCard(), matchWrap().apply { topMargin = dp(12f) })
+    // 가이드 16번 — 설정 헤더 부제(settings_subtitle)는 제목만으로 충분해 표시하지 않는다.
+    // 가이드 14번 — ‘앱 공유하기’ · ‘개발자의 다른 앱 보기’ 카드를 설정 탭 제일 위(헤더 바로 아래 첫 카드)에 둔다.
+    col.addView(buildShareMoreCard(), matchWrap().apply { topMargin = dp(12f) })
+    col.addView(buildFontSizeCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildThemeCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildLineSpacingCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildLanguageCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildInfoCard(), matchWrap().apply { topMargin = dp(10f) })
     return col
+}
+
+// ───────────────────────── 앱 공유 · 개발자의 다른 앱 보기 (가이드 14번) ─────────────────────────
+
+private fun MainActivity.buildShareMoreCard(): View {
+    val p = palette()
+    val card = sectionCard(getString(R.string.section_share_more), "settings_share_more_card")
+    // 가이드 16번 — 제목만 봐도 기능을 아는 행에는 회색 부제를 넣지 않는다.
+    card.addView(
+        linkRow(getString(R.string.btn_share_app), "btn_share_app", p.accent) { shareApp() },
+        matchWrap(),
+    )
+    card.addView(cardDivider())
+    card.addView(
+        linkRow(getString(R.string.btn_dev_apps), "btn_dev_apps", p.text) { openMoreApps() },
+        matchWrap(),
+    )
+    return card
 }
 
 private fun MainActivity.sectionCard(title: String, tag: String): LinearLayout {
@@ -296,9 +310,8 @@ private fun MainActivity.buildInfoCard(): View {
     card.addView(contact, matchWrap())
     card.addView(cardDivider())
 
-    val privacy = actionRow(
+    val privacy = linkRow(
         title = getString(R.string.privacy_policy),
-        sub = getString(R.string.privacy_policy_url),
         tag = "btn_privacy_policy",
         tint = p.accent,
     ) { openPrivacyPolicy() }
@@ -356,5 +369,32 @@ private fun MainActivity.actionRow(
             maxLines = 1
         }
     )
+    return row
+}
+
+/** 제목 한 줄짜리 링크 행 — 회색 부제 없이 제목과 화살표만 둔다(가이드 16번). */
+private fun MainActivity.linkRow(
+    title: String,
+    tag: String,
+    tint: Int,
+    onClick: () -> Unit,
+): View {
+    val p = palette()
+    val row = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(52f)
+        isClickable = true
+        isFocusable = true
+        this.tag = tag
+        background = rippleBg(p.bgAlt, 12f, p.ripple)
+        setOnClickListener { onClick() }
+        setPadding(dp(2f), 0, dp(2f), 0)
+    }
+    row.addView(
+        styledText(title, 15f, tint, bold = true),
+        LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
+    )
+    row.addView(styledText("›", 18f, p.textSecondary, bold = true))
     return row
 }

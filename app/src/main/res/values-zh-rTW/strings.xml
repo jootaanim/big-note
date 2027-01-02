@@ -82,4 +82,11 @@
     <string name="btn_close">關閉</string>
     <string name="toast_cant_open_browser">無法開啟瀏覽器</string>
     <string name="share_chooser_title">分享記事</string>
+    <string name="section_share_more">分享・更多</string>
+    <string name="btn_share_app">分享 App</string>
+    <string name="btn_dev_apps">查看開發者的其他 App</string>
+    <string name="share_app_tagline">用 18~44sp 大字輕鬆書寫的簡單記事本</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">分享 App</string>
+    <string name="toast_share_app_failed">找不到可分享的 App</string>
 </resources>

@@ -82,4 +82,11 @@
     <string name="btn_close">閉じる</string>
     <string name="toast_cant_open_browser">ブラウザを開けませんでした</string>
     <string name="share_chooser_title">メモを共有</string>
+    <string name="section_share_more">共有・その他</string>
+    <string name="btn_share_app">アプリを共有</string>
+    <string name="btn_dev_apps">開発者のほかのアプリを見る</string>
+    <string name="share_app_tagline">18〜44spの大きな文字で快適に書けるシンプルなメモ帳</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">アプリを共有</string>
+    <string name="toast_share_app_failed">共有できるアプリが見つかりませんでした</string>
 </resources>

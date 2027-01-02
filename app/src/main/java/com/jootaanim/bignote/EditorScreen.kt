@@ -19,8 +19,9 @@ import com.jootaanim.bignote.MainActivity.Companion.WRAP
 
 /**
  * ‘새 메모’ 탭 = 편집기.
- * 위에서부터: 헤더(제목·자동 저장 표시·ⓘ) → 가-/가+ 크기 조절·받아쓰기·읽기·체크리스트·고정 →
+ * 위에서부터: 헤더(제목·자동 저장 표시) → 가-/가+ 크기 조절·받아쓰기·읽기·체크리스트·고정 →
  * 컬러 라벨 10종(2줄×5개) → 복사·공유·삭제 → 큰 글씨 제목·본문(또는 체크리스트).
+ * (가이드 15번 — 헤더 오른쪽 위 ⓘ 버튼은 두지 않는다. 문의하기는 설정 탭에서 연다.)
  */
 internal fun MainActivity.buildEditorScreen(): View {
     val p = palette()
@@ -36,7 +37,7 @@ internal fun MainActivity.buildEditorScreen(): View {
         tag = "editor_screen"
     }
 
-    // ── 헤더: 편집 제목 + 자동 저장 표시 + ⓘ ──
+    // ── 헤더: 편집 제목 + 자동 저장 표시 (가이드 15번 — ⓘ 버튼 없음) ──
     val head = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -58,7 +59,6 @@ internal fun MainActivity.buildEditorScreen(): View {
         visibility = if (activeMemoId != null) View.VISIBLE else View.GONE
     }
     head.addView(editorSavedView, LinearLayout.LayoutParams(0, WRAP, 1f))
-    head.addView(infoButton(), LinearLayout.LayoutParams(dp(52f), dp(52f)))
     col.addView(head, matchWrap())
 
     // ── 1행 도구: 가- / 크기 / 가+ / 받아쓰기 / 읽기 / 체크리스트 / 고정 ──

@@ -146,6 +146,9 @@ class BrandingAndLocaleTest {
                 R.string.btn_close, R.string.share_chooser_title,
                 R.string.color_0, R.string.color_1, R.string.color_2, R.string.color_3, R.string.color_4,
                 R.string.color_5, R.string.color_6, R.string.color_7, R.string.color_8, R.string.color_9,
+                R.string.section_share_more, R.string.btn_share_app, R.string.btn_dev_apps,
+                R.string.share_app_tagline, R.string.share_app_message, R.string.share_app_chooser_title,
+                R.string.toast_share_app_failed,
             )) {
                 assertTrue("non-blank $tag ${c.getString(id)}", c.getString(id).isNotBlank())
             }
@@ -158,10 +161,17 @@ class BrandingAndLocaleTest {
                 assertEquals(listOf("파랑", "노랑", "초록", "빨강", "보라"), colorNames.take(5))
                 assertEquals(listOf("분홍", "주황", "민트", "회색", "갈색"), colorNames.drop(5))
             }
-            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
             assertEquals("psdus", c.getString(R.string.operator_name))
             assertEquals("psdus0331@gmail.com", c.getString(R.string.contact_email))
             assertEquals("com.jootaanim.bignote", c.getString(R.string.app_package))
+            // 가이드 14번 — 링크는 번역하지 않고 모든 언어에서 같은 값이다
+            assertEquals(
+                "play store url $tag",
+                "https://play.google.com/store/apps/details?id=com.jootaanim.bignote",
+                c.getString(R.string.play_store_url),
+            )
+            assertEquals("dev page url $tag", "https://jootaanim.github.io/", c.getString(R.string.dev_page_url))
             assertTrue(
                 "privacy url $tag",
                 c.getString(R.string.privacy_policy_url) == "https://jootaanim.github.io/big-note/privacy-policy.html"
@@ -186,7 +196,7 @@ class BrandingAndLocaleTest {
         // 기본 파일에만 있는 non-translatable 키
         val untranslated = setOf(
             "privacy_policy_url", "contact_page_url", "admob_banner_unit_id", "app_version_label",
-            "operator_name", "contact_email", "app_package",
+            "operator_name", "contact_email", "app_package", "play_store_url", "dev_page_url",
         )
         val rawDefault = stringKeys(File(res, "values/strings.xml"))
         assertTrue("default keys >= 80 (${rawDefault.size})", rawDefault.size >= 80)
@@ -287,6 +297,8 @@ class BrandingAndLocaleTest {
             assertTrue("theme high contrast $tag", texts3.contains(c.getString(R.string.theme_high_contrast)))
             assertTrue("line wide $tag", texts3.contains(c.getString(R.string.line_spacing_wide)))
             assertTrue("contact $tag", texts3.contains(c.getString(R.string.contact_info_title)))
+            assertTrue("share app $tag", texts3.contains(c.getString(R.string.btn_share_app)))
+            assertTrue("dev apps $tag", texts3.contains(c.getString(R.string.btn_dev_apps)))
             assertTrue("$tag no blank", texts3.none { it.isBlank() })
             runCatching { act.finish() }
         }

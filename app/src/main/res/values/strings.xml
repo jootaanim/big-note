@@ -4,10 +4,12 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/big-note/privacy-policy.html</string>
     <string name="contact_page_url" translatable="false">https://jootaanim.github.io/big-note/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/4529747140</string>
-    <string name="app_version_label" translatable="false">v1.0.1</string>
+    <string name="app_version_label" translatable="false">v1.0.2</string>
     <string name="operator_name" translatable="false">psdus</string>
     <string name="contact_email" translatable="false">psdus0331@gmail.com</string>
     <string name="app_package" translatable="false">com.jootaanim.bignote</string>
+    <string name="play_store_url" translatable="false">https://play.google.com/store/apps/details?id=com.jootaanim.bignote</string>
+    <string name="dev_page_url" translatable="false">https://jootaanim.github.io/</string>
     <string name="app_name">Simple Big Note</string>
     <string name="tab_notes">Notes</string>
     <string name="tab_new">New Note</string>
@@ -89,4 +91,11 @@
     <string name="btn_close">Close</string>
     <string name="toast_cant_open_browser">Couldn’t open the browser</string>
     <string name="share_chooser_title">Share note</string>
+    <string name="section_share_more">Share &amp; more</string>
+    <string name="btn_share_app">Share app</string>
+    <string name="btn_dev_apps">See developer\'s other apps</string>
+    <string name="share_app_tagline">A big-letter memo app for writing comfortably in large type</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Share app</string>
+    <string name="toast_share_app_failed">No app available to share</string>
 </resources>

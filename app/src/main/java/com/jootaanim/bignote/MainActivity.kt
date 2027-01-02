@@ -1,5 +1,6 @@
 package com.jootaanim.bignote
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -36,6 +37,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Locale
 
@@ -624,6 +626,45 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // ───────────────────────── 앱 공유 · 개발자의 다른 앱 보기 (가이드 14번) ─────────────────────────
+
+    /** ‘앱 공유하기’ — 앱 이름·간단 소개·Play 스토어 링크를 담은 공유 인텐트. */
+    internal fun buildShareAppIntent(): Intent {
+        val text = getString(
+            R.string.share_app_message,
+            getString(R.string.app_name),
+            getString(R.string.share_app_tagline),
+            getString(R.string.play_store_url),
+        )
+        return Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+    }
+
+    /** ‘앱 공유하기’ — 시스템 공유 시트를 연다. 공유할 앱이 없으면 안내만 띄운다. */
+    internal fun shareApp() {
+        try {
+            startActivity(Intent.createChooser(buildShareAppIntent(), getString(R.string.share_app_chooser_title)))
+        } catch (_: ActivityNotFoundException) {
+            toast(getString(R.string.toast_share_app_failed))
+        }
+    }
+
+    /** ‘개발자의 다른 앱 보기’ — 개발자 페이지를 브라우저로 여는 인텐트. */
+    internal fun buildMoreAppsIntent(): Intent =
+        Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.dev_page_url)))
+
+    /** ‘개발자의 다른 앱 보기’ — 브라우저가 없으면 안내만 띄운다. */
+    internal fun openMoreApps() {
+        try {
+            startActivity(buildMoreAppsIntent())
+        } catch (_: ActivityNotFoundException) {
+            toast(getString(R.string.toast_cant_open_browser))
+        }
+    }
+
     // ───────────────────────── 문의 · 정보 ─────────────────────────
 
     internal fun openUrl(url: String) {
@@ -678,9 +719,21 @@ class MainActivity : AppCompatActivity() {
 
     // ───────────────────────── 하단 광고 (Google AdMob) ─────────────────────────
 
+    /**
+     * 가이드 13번 — 18세 이상 성인 광고 제외.
+     * 모든 광고 요청의 최대 광고 콘텐츠 등급을 전체이용가(`MAX_AD_CONTENT_RATING_G`)로 잠근다.
+     * 반드시 `MobileAds.initialize(...)` 호출 ‘직전’에 전역으로 설정한다.
+     */
+    internal fun adRequestConfiguration(): RequestConfiguration =
+        RequestConfiguration.Builder()
+            .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+            .build()
+
     private fun setupBanner() {
         if (isTestEnvironment()) return
         try {
+            // 가이드 13번 — initialize 직전에 전역 RequestConfiguration(G 등급 상한)을 적용한다.
+            MobileAds.setRequestConfiguration(adRequestConfiguration())
             MobileAds.initialize(this) {}
             val widthDp = resources.configuration.screenWidthDp
             val adView = AdView(this).apply {
@@ -813,8 +866,11 @@ class MainActivity : AppCompatActivity() {
         return root
     }
 
-    /** 상단 헤더 — 왼쪽 제목, 오른쪽 ⓘ(앱 정보·문의) 버튼. */
-    internal fun buildHeader(title: String, titleTag: String = "header_title", withInfo: Boolean = true): LinearLayout {
+    /**
+     * 상단 헤더 — 제목만 둔다.
+     * 가이드 15번 — 오른쪽 위 ⓘ(정보) · 문의 버튼은 두지 않는다(문의하기는 설정 탭에서 연다).
+     */
+    internal fun buildHeader(title: String, titleTag: String = "header_title"): LinearLayout {
         val p = palette()
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -825,33 +881,9 @@ class MainActivity : AppCompatActivity() {
         }
         row.addView(
             styledText(title, 21f, p.text, bold = true).apply { this.tag = titleTag },
-            LinearLayout.LayoutParams(0, WRAP, 1f),
+            LinearLayout.LayoutParams(WRAP, WRAP),
         )
-        if (withInfo) {
-            row.addView(infoButton(), LinearLayout.LayoutParams(dp(52f), dp(52f)))
-        }
         return row
-    }
-
-    /** 헤더 오른쪽 ⓘ 버튼 — 문의하기 · 앱 정보 다이얼로그. */
-    internal fun infoButton(): TextView {
-        val p = palette()
-        return TextView(this).apply {
-            text = "i"
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            setTextColor(p.accent)
-            typeface = boldTypeface()
-            includeFontPadding = false
-            isClickable = true
-            isFocusable = true
-            contentDescription = getString(R.string.contact_info_title)
-            tag = "btn_info_header"
-            background = rippleBg(p.accentSoft, 26f, p.ripple)
-            minimumWidth = dp(52f)
-            minimumHeight = dp(52f)
-            setOnClickListener { showInfoDialog() }
-        }
     }
 
     companion object {

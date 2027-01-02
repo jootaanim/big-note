@@ -82,4 +82,11 @@
     <string name="btn_close">Tutup</string>
     <string name="toast_cant_open_browser">Tidak bisa membuka browser</string>
     <string name="share_chooser_title">Bagikan catatan</string>
+    <string name="section_share_more">Bagikan &amp; lainnya</string>
+    <string name="btn_share_app">Bagikan aplikasi</string>
+    <string name="btn_dev_apps">Lihat aplikasi lain dari pengembang</string>
+    <string name="share_app_tagline">Aplikasi catatan sederhana untuk menulis nyaman dengan huruf besar (18–44 sp)</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Bagikan aplikasi</string>
+    <string name="toast_share_app_failed">Tidak ada aplikasi untuk membagikan</string>
 </resources>

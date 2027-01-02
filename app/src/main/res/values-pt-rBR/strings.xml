@@ -82,4 +82,11 @@
     <string name="btn_close">Fechar</string>
     <string name="toast_cant_open_browser">Não foi possível abrir o navegador</string>
     <string name="share_chooser_title">Compartilhar nota</string>
+    <string name="section_share_more">Compartilhar e mais</string>
+    <string name="btn_share_app">Compartilhar app</string>
+    <string name="btn_dev_apps">Ver outros apps do desenvolvedor</string>
+    <string name="share_app_tagline">Um bloco de notas simples para escrever com conforto em letras grandes (18–44 sp)</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Compartilhar app</string>
+    <string name="toast_share_app_failed">Nenhum app disponível para compartilhar</string>
 </resources>

@@ -12,7 +12,7 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
- * 문의하기 · 앱 정보 다이얼로그 (헤더 ⓘ · 설정에서 연다).
+ * 문의하기 · 앱 정보 다이얼로그 (설정 탭의 ‘문의하기 · 앱 정보’ 행에서 연다 — 가이드 15번: 헤더 ⓘ 버튼 없음).
  * 운영자 psdus, 이메일 psdus0331@gmail.com(열기/복사), 전용 contact.html · privacy-policy.html 링크.
  */
 internal fun MainActivity.showInfoDialog() {

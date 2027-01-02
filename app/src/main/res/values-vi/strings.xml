@@ -82,4 +82,11 @@
     <string name="btn_close">Đóng</string>
     <string name="toast_cant_open_browser">Không thể mở trình duyệt</string>
     <string name="share_chooser_title">Chia sẻ ghi chú</string>
+    <string name="section_share_more">Chia sẻ &amp; thêm</string>
+    <string name="btn_share_app">Chia sẻ ứng dụng</string>
+    <string name="btn_dev_apps">Xem ứng dụng khác của nhà phát triển</string>
+    <string name="share_app_tagline">Ứng dụng ghi chú đơn giản để viết thoải mái bằng chữ lớn (18–44 sp)</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Chia sẻ ứng dụng</string>
+    <string name="toast_share_app_failed">Không có ứng dụng nào để chia sẻ</string>
 </resources>

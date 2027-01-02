@@ -82,4 +82,11 @@
     <string name="btn_close">닫기</string>
     <string name="toast_cant_open_browser">브라우저를 열 수 없어요</string>
     <string name="share_chooser_title">메모 공유</string>
+    <string name="section_share_more">앱 공유 · 더 보기</string>
+    <string name="btn_share_app">앱 공유하기</string>
+    <string name="btn_dev_apps">개발자의 다른 앱 보기</string>
+    <string name="share_app_tagline">18~44sp 큰 글씨로 편하게 적는 초간단 메모장</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">앱 공유하기</string>
+    <string name="toast_share_app_failed">공유할 앱을 찾을 수 없어요</string>
 </resources>
